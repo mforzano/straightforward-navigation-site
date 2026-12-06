@@ -7,7 +7,7 @@ permalink: /manual/
 
 # Straightforward user guide
 
-Updated for iPhone beta 0.1.0 (35), now in internal testing and not yet available to external testers.
+Updated for iPhone beta 0.1.0 (35)
 
 Straightforward puts your address, nearby places, intersections, and transit information together. You can check your surroundings, choose what gets announced as you move, or explore somewhere before you go there. Straightpoint helps you point your phone toward a place. It gives you the straight-line direction to your chosen place.
 
@@ -696,6 +696,6 @@ Read its readiness explanation. It needs the supported iOS version, eligible har
 
 ### Your controls differ from the guide
 
-Check your installed build in **Settings → About** or in TestFlight. This guide covers iPhone beta **0.1.0 (35)**, now in internal testing and not yet available to external testers. Check TestFlight for updates available to your tester group.
+Check your installed build in **Settings → About** or in TestFlight. This guide covers iPhone beta **0.1.0 (35)**. If you have an older build, open TestFlight to update.
 
 [Return to contents](#contents)
