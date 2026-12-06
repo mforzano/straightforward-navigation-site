@@ -7,7 +7,7 @@ permalink: /manual/
 
 # Straightforward user guide
 
-Updated for iPhone beta 0.1.0 (33)
+Updated for iPhone beta 0.1.0 (35), now in internal testing and not yet available to external testers.
 
 Straightforward puts your address, nearby places, intersections, and transit information together. You can check your surroundings, choose what gets announced as you move, or explore somewhere before you go there. Straightpoint helps you point your phone toward a place. It gives you the straight-line direction to your chosen place.
 
@@ -17,7 +17,7 @@ If something is unclear or doesn't match what happens on your phone, email [cont
 
 1. Open Straightforward and select **Location**. Allow location access and keep **Precise Location** on. See [Getting started](#getting-started) for installation and permission setup.
 2. On **Location**, turn on the announcement switches for what you want to hear: for example, **Street** for street changes, **Approaching intersection** for crossings ahead as you travel, or **Nearest POI** for nearby places. Choose the ones useful to you, then hear updates as you move.
-3. If speech is muted, select **Unmute speech** near the start of **Location**.
+3. If location announcements are muted, select **Unmute location announcements** near the start of **Location**.
 4. Open **Settings → Location speech** and select **Preview voice** to hear the app's voice. Adjust the voice and volume there.
 5. To keep location announcements going while the phone is locked or you're using another app, turn on **Announce while app is in the background** in **Settings → Location speech** and allow **Always** location access when requested.
 
@@ -33,8 +33,9 @@ Read [Announcements and background awareness](#announcements) to choose and chan
 <li><a href="#announcements">Announcements and background awareness</a></li>
 <li><a href="#intersections">Exploring intersections</a></li>
 <li><a href="#places">Finding places and addresses</a></li>
-<li><a href="#favorites">Saving places</a></li>
-<li><a href="#import-favorites">Importing Nearby Explorer favorites</a></li>
+<li><a href="#favorites">Saving and finding favorites</a></li>
+<li><a href="#share-favorites">Sharing a favorite</a></li>
+<li><a href="#import-favorites">Importing and backing up favorites</a></li>
 <li><a href="#routes">Recording and following saved routes</a></li>
 <li><a href="#route-replay">Exploring a saved route virtually</a></li>
 <li><a href="#straightpoint">Pointing toward a place with Straightpoint</a></li>
@@ -69,7 +70,7 @@ You can start with access while using the app. Features that continue while the 
 
 ### Check the sound
 
-Select **Unmute speech** on **Location** if speech is muted, then open **Settings → Location speech** and select **Preview voice**. You can choose a different voice and adjust its volume there. App speech has its own settings; changing it doesn't change your VoiceOver voice.
+Select **Unmute location announcements** on **Location** if needed, then open **Settings → Location speech** and select **Preview voice**. You can choose a different voice and adjust its volume there. App speech has its own settings; changing it doesn't change your VoiceOver voice.
 
 To hear your surroundings as you move, turn on the individual announcement switches on **Location**, as described in the [Quick start](#quick-start).
 
@@ -102,11 +103,11 @@ The intersection rows answer different questions:
 
 **Nearest POI** gives you a nearby place's name, with its category, distance, and direction where available. Its actions let you open it in maps, get walking directions, or select it for Straightpoint.
 
-**Street** shows a nearby mapped road. **Near** appears when the road is farther from your position or location accuracy is uncertain. In virtual mode, **On** describes your simulated position.
+**Street** shows a nearby mapped road. When Straightforward can place you on one side, the row can say, for example, **Main Street, north side**. The **Street** announcement uses that same row's street and side information when confirmed. **Near** appears when the road is farther from your position or location accuracy is uncertain. In virtual mode, **On** describes your simulated position.
 
 At a crossing, **Street** can briefly show the cross street while **Approaching intersection** continues to follow your direction of travel.
 
-**Street number** is Apple's estimate of a nearby address number. The other address fields also come from the location provider. **Street** shows the nearby mapped road separately.
+**Street number** comes from Apple's address lookup. Straightforward leaves it blank when the address lookup and the matched road disagree about the street name.
 
 When you're exploring virtually, Location describes your simulated position instead. [Virtual exploration](#virtual-walk) explains how to start and return to your real location.
 
@@ -133,11 +134,11 @@ Turn **Announce while app is in the background** off to stop background location
 
 Straightpoint, live rides, and route recording or following manage their own background operation. Stop them with the **Straightpoint** switch, **End ride**, or the relevant recording/following controls.
 
-### Mute speech
+### Mute location announcements
 
-Select **Mute speech** near the start of Location to stop spoken app announcements. Select **Unmute speech** to hear them again. This includes location, ride, saved-route, and Straightpoint speech, but doesn't mute VoiceOver.
+Select **Mute location announcements** near the start of **Location** to silence automatic location updates. Select **Unmute location announcements** to hear them again. Your individual announcement switches stay as you set them, and VoiceOver can still read the rows.
 
-Control Straightpoint tones and vibrations in **Settings → Straightpoint**, and ride sounds and vibrations in the ride options.
+For live pointing feedback, use the [Straightpoint row's feedback actions](#straightpoint). To mute stop speech during a live or virtual ride, use **Mute stop announcements** in that ride's controls.
 
 <h2 id="intersections">Exploring intersections</h2>
 
@@ -175,6 +176,8 @@ Select **Explore → POIs** to browse nearby places or search for a business, ca
 2. Enter your search in **Search for a place**.
 3. Press the keyboard's **Search** key.
 
+To clear what you typed, select **Clear**, announced as **Clear search text** by VoiceOver.
+
 Nearby search starts within two miles. **Expand search area to …** and **Reduce search area to …** change the area and repeat your search. The available distances are 2, 5, 10, 25, and 50 miles, shown in your chosen units.
 
 Select **Load more places**, when offered below the results, to find more matches within the same search area and query. New places are added after the existing results without rearranging the rows you've already browsed. Loading more keeps the original search location even if you've walked farther.
@@ -203,19 +206,19 @@ A place's VoiceOver actions and **More** menu can include:
 - **Explore virtually from here**, to explore the surrounding streets without going there.
 - **Add to favorites**, to save the place. Saved places offer **Remove from favorites** instead.
 
-In **Settings → General → Map provider**, choose Apple Maps or Google Maps for opening places and walking routes. Straightforward uses Apple Maps for place searches.
+In **Settings → General → Map provider**, choose Apple Maps or Google Maps for opening places and walking routes.
 
-<h2 id="favorites">Saving places</h2>
+<h2 id="favorites">Saving and finding favorites</h2>
 
-Favorites keep places you want to find again. You can save a business from search results or name the exact point where you're standing, such as a meeting spot.
+Favorites keep places and transit stops you want to find again. You can also name the exact point where you're standing, such as a meeting spot.
 
 ### Save a listed place
 
-1. Find the place on **Explore → POIs**.
-2. Choose **Add to favorites** from its actions.
+1. Find a place on **Explore → POIs** or the specific stop you use on **Transit**.
+2. With VoiceOver, focus the row, swipe up or down to **Add to favorites**, then double-tap. Without VoiceOver, choose **Add to favorites** from the row's **More** menu.
 3. Select **Explore → Favorites** to find it again.
 
-A favorite offers map links, walking directions, Straightpoint, and an option to remove it. Favorites are stored on your phone. With a current position, the list shows the closest first and updates their distances. Without a position, it lists them alphabetically without a distance.
+A favorite offers map links, walking directions, Straightpoint, and an option to remove it. Select a saved transit stop to open departures for that same stop and direction. Favorites are stored on your phone. With a current position, the list shows the closest first and updates their distances. Without a position, it lists them alphabetically without a distance.
 
 ### Save where you're standing
 
@@ -226,28 +229,35 @@ A favorite offers map links, walking directions, Straightpoint, and an option to
 
 The named location appears in **Explore → Favorites**. The app saves your position when you choose **Save current location**. Map links open that saved coordinate.
 
+### Search your favorites
+
+In **Explore → Favorites**, type part of a name or a place's saved address in **Search favorites**. The list narrows as you type. Select **Clear search** to bring back the full list.
+
 ### Delete several favorites
 
 1. Open **Explore → Favorites**, then select **Edit**.
 2. Select a favorite row to check it; select it again to uncheck it. In this mode, rows select favorites rather than opening their details. VoiceOver reads the checkbox state and confirms **Selected [name]** or **Deselected [name]**.
-3. To select the whole list, including favorites not currently onscreen, choose **Select All**. **Deselect All** clears the selection. VoiceOver confirms the bulk selection, and the toolbar shows the selected count.
+3. Choose **Select All** to select the whole list, or **Select All Results** to select just the matches in a search. **Deselect All** or **Deselect All Results** clears the selection. The toolbar shows the selected count.
 4. Select **Delete N favorites**. Read the count in the confirmation, then select its **Delete N favorites** action to remove those favorites, or **Cancel** to keep them. Delete is unavailable when nothing is selected. Deletion can't be undone.
 5. Select **Done** to leave selection mode and return to ordinary place details and actions. Done clears the selection.
 
-<h3 id="import-favorites">Import Nearby Explorer favorites</h3>
+<h3 id="share-favorites">Share a favorite</h3>
 
-Bring a Nearby Explorer favorites export into Straightforward without replacing your existing favorites.
+1. In **Explore → Favorites**, focus a place or stop. Swipe up or down to **Share favorite** and double-tap with VoiceOver, or choose **Share favorite** from the row's **More** menu.
+2. Select **Messages** in the iPhone share sheet and send the **Straightforward favorite.json** attachment. The file contains the saved place or stop, including its location and any saved details.
+3. On the receiving iPhone, open the attachment in **Messages**, select **Share**, then **Straightforward**. If Straightforward isn't listed, check **More** in the share sheet. If the file is already in **Files**, use **Import favorites** instead.
+4. On **Shared favorite**, review the name and any address or stop details. Select **Add to Favorites** to save the item, or **Cancel import** to leave without saving. An existing copy is kept as it is.
 
-1. Save the Nearby Explorer **.nefavs** export in the iPhone **Files** app or an available Files provider such as iCloud Drive.
-2. In Straightforward, open **Settings → Favorites → Import Nearby Explorer favorites**.
-3. Select **Choose export from Files**, then choose the export.
-4. Read the preview: it gives the record count, valid favorites, invalid records skipped, already-imported records, new favorites to add, and provider ID conflicts. Different records with the same provider ID are kept separately. Unsupported metadata fields are counted but not imported.
-5. Select **Import N favorites** to save the new favorites. Choose **Cancel import** or **Back** before confirming to cancel.
-6. After the success message, open **Explore → Favorites**. Select a favorite for its details, including notes, accessibility notes, website, and floor when present. Native **Back** from the import screen returns to Favorites settings; Back again returns to Settings.
+<h3 id="import-favorites">Import and back up favorites</h3>
 
-Choose a Nearby Explorer **.nefavs** export, up to 8 MB and 20,000 records. The app previews the file before importing it locally. It keeps the original file intact and retains names, coordinates, addresses, categories, phone numbers, websites, and notes.
+Import a Straightforward **.json** file or Nearby Explorer **.nefavs** export from **Files**. Both formats support up to 8 MB and 20,000 favorites. Older Straightforward **.sffavorite** files also work.
 
-Reimporting skips unchanged records and preserves your existing favorites and edits. Changed source records are added as separate favorites. Reimporting can restore an imported favorite you've deleted.
+1. Open **Explore → Favorites → Import favorites** or **Settings → Favorites → Import favorites**.
+2. Select **Choose export from Files**, then choose the file.
+3. Review the format and preview counts, including new favorites, already imported favorites, and invalid records. Select **Import N favorites** for a list or **Add to Favorites** for a single Straightforward favorite. **Cancel import** leaves your favorites as they are.
+4. Open **Explore → Favorites** to find what you added. Select a place for its details, including notes, accessibility notes, website, and floor when present.
+
+To back up your whole library, open **Settings → Favorites → Export favorites** and choose **Save to Files** in the share sheet. Importing adds to your library and skips duplicates. A changed Nearby Explorer record can be added as a separate favorite; you can also reimport a favorite you've deleted.
 
 For imported named places, **Open in maps** searches your chosen map provider using the saved name and available address, with the coordinate as location context. It may offer several matches or no match. **Walking directions**, Straightpoint, and virtual starting points use the stored destination coordinate. Personal **Save current location** bookmarks continue to open as coordinate pins, not business-name searches.
 
@@ -275,21 +285,21 @@ After an interruption, an unfinished route appears as a **paused recording** in 
 4. As you move, check the next bend and distance remaining along the recorded path. Named waypoints include your notes. Reverse following reverses the left and right bend descriptions.
 5. Select **Pause following** to pause, **Resume following** to continue, or **End following** to stop. These controls are also available on **Location**.
 
-For spoken route cues, turn on **Settings → Straightpoint → Announcements** and select **Unmute speech** on Location if muted. This controls spoken bends, waypoints, progress, and recovery messages for saved routes, including virtual replay. Route speech uses your location-speech voice settings.
+For spoken bends, waypoints, and recovery messages, turn on speech in the **Straightpoint** row's actions on **Location**. Those cues also use your [Location speech settings](#settings). Select **Unmute location announcements** if that speech is muted.
 
-**Turn local alignment feedback on** enables phone-pointing feedback along the next part of the recorded path; **Turn local alignment feedback off** pauses that feedback while keeping route progress active. Its tones and vibrations use **Settings → Straightpoint → Guidance tones**, **Haptics**, and **Tone volume**. Turn your phone to line up with the path's direction; route alignment uses a steady feedback cadence.
+While following, the **Straightpoint** row on **Location** shows **End of [route name]** and the distance remaining along the recording. Turn the switch on for phone-pointing feedback along the next stretch of the path. Turn it off to pause the pointing cues while route tracking continues. The phone guides you along the local course; the distance is the recorded distance to the end, excluding gaps. As that distance gets shorter, the sound repeats faster. Use the same [speech, sound, and vibration controls](#straightpoint) as when pointing toward a place. With **Stereo** and speech on, Straightpoint can say where the recorded course lies relative to your phone and how far is left along the route.
 
 Following tracks your position in the recorded sequence, including repeated visits to the same place. At the start, give it time to receive a current position. **Move onto the recorded path to begin following** means it hasn't found a nearby part of the path. **Your position on the route is ambiguous. Choose a known waypoint** means more than one recorded occurrence could match; use the waypoint controls below to choose the one you intend.
 
-During following, **Finding your position on the route** means the app is matching your position to the current recorded section. Continue along that section and listen for **Route guidance resumed** when ordered guidance returns. The next bend and remaining distance then update from the recovered position. **Waiting for fresh location** means the app is waiting for a current position; **Off the recorded path** pauses guidance until it can match your position again.
+If you leave the path, lose location, or cross a recording gap, Straightforward can find you again anywhere on the recording, even in a different section. While it says **Finding your position on the route**, move along a part of the path where your position is clear. With speech on, listen for **Route guidance resumed**. The next bend, pointing cues, and remaining distance update from the recovered position. **Waiting for fresh location** means the app is waiting for a current position; **Off the recorded path** means guidance is paused until it can match your position again.
 
 To choose a particular starting occurrence, such as one of several visits to the same place, open the route's **Waypoints and guidance**. Find the named waypoint or guidance point you recognize, using its distance from the recorded start and occurrence number. At that position, select **Follow forward from [name]** or **Follow in reverse from [name]**, then confirm **Follow**. End an existing follow session before choosing a different starting point.
 
-At a recording gap, go to the start of the next recorded section, select **Choose next recorded section**, then **Select section**. After an app interruption, open the route and select **Resume interrupted following** when offered to continue from the saved occurrence. **End following** clears that saved follow session.
+At a recording gap, you can also go to the start of the next recorded section and select **Choose next recorded section**, then **Select section**. After an app interruption, open the route and select **Resume interrupted following** when offered to continue from the saved occurrence. **End following** clears that saved follow session.
 
 Route recording and following request background access when you start or explicitly resume them. Their background operation is separate from **Announce while app is in the background**. If background access wasn't granted, allow **Always** in iPhone Settings, return to the route, and resume recording or following to retry.
 
-Following pauses personal Straightpoint guidance while retaining your selected place. After ending route following, turn **Straightpoint** on from Location to resume pointing toward that place.
+Following takes over Straightpoint while keeping your selected place saved. After **End following**, the Straightpoint row returns to that place. If the switch is on, pointing feedback returns to the saved place.
 
 ### Review and manage routes
 
@@ -322,7 +332,7 @@ Replay moves a simulated position along a recorded route while you stay where yo
 
 Replay follows the recorded path automatically. It speaks bends in travel order, reverses left and right when replaying backward, and says **End of route** when it reaches the final endpoint. At a gap, select **Jump to next recorded section** to continue. Leaving the app or locking the phone pauses playback; select **Play route replay** after returning.
 
-Turn on **Settings → Straightpoint → Announcements** to hear replay cues. **Settings → General → Virtual navigation → Virtual sound effects** controls its movement and turn sounds separately. Your personal Straightpoint target stays saved; after exiting replay, turn **Straightpoint** on when you want to use it again.
+Turn on speech in the **Straightpoint** row's feedback actions to hear replay cues. **Settings → General → Virtual navigation → Virtual sound effects** controls its movement and turn sounds separately. Your personal Straightpoint target stays saved; after exiting replay, turn **Straightpoint** on when you want to use it again.
 
 <h2 id="straightpoint">Pointing toward a place with Straightpoint</h2>
 
@@ -330,16 +340,16 @@ Straightpoint gives feedback when your phone points toward a selected place. You
 
 ### Pick a place and turn it on
 
-1. Find a place, favorite, or transit stop and choose **Watch with Straightpoint**.
+1. Find a place, favorite, or transit stop. With VoiceOver, focus the row, swipe up or down to **Watch with Straightpoint**, and double-tap. Without VoiceOver, choose **Watch with Straightpoint** from the row's **More** menu.
 2. Select **Location** and find the **Straightpoint** switch. The row shows the selected place and its distance and direction when available.
 3. Turn **Straightpoint** on and complete any permission steps.
-4. Turn your phone toward the place. You'll get feedback when it lines up; turning away stops the alignment feedback.
+4. Turn your phone toward the place. With the default **Pulses** style, you hear the guidance tone when the phone lines up. With **Stereo**, you can hear which way to turn even when you're facing away.
 
 If Straightpoint is already on, choosing another place updates the guidance after any required permission check. You can also choose a target through [Ask Straightforward](#assistant).
 
 If Straightpoint can't start, its row shows the reason and VoiceOver announces it. Read the message beside the switch. Include that exact message when [sending feedback and diagnostic logs](#diagnostics).
 
-Tones and vibrations become more frequent as you get closer, and the tones change pitch. Spoken feedback can give the place's name, straight-line distance, and compass direction. A separate **Near [place]** cue tells you you're close to the selected coordinate.
+With Pulses, tones change pitch as you get closer. Pulses and alignment vibrations repeat faster as the distance shrinks. Spoken Pulses feedback can give the place's name, straight-line distance, and compass direction. A separate **Near [place]** cue tells you you're close to the selected coordinate.
 
 The distance on Location remains readable even with guidance off or the phone pointing away.
 
@@ -347,7 +357,9 @@ The target can include a street-side description alongside its direction from yo
 
 ### Choose the feedback
 
-Open **Settings → Straightpoint** to set **Guidance tones**, **Haptics** (vibrations), and **Announcements** separately. **Tone volume** changes the tones, not speech volume.
+On **Location**, focus the **Straightpoint** switch and swipe up or down with VoiceOver to **Turn on speech**, **Turn on guidance tones**, or **Turn on vibration**, then double-tap. When a channel is on, its action starts with **Turn off** instead. Without VoiceOver, open the row's **Feedback** menu for those same choices. Each channel can be changed on its own. The separate **More** menu contains actions for the watched place.
+
+Open **Settings → Straightpoint → Guidance sound style** to choose **Pulses** or opt into **Stereo**. Listen with stereo headphones or hearing devices to hear the thump move left or right as you turn. It sounds higher when the target is in front and lower when it's behind you. The thumps get closer together as you approach. With speech on, Stereo can say the distance and a direction relative to your phone, such as **ahead and to your right**. Vibration still cues when the phone lines up. On a mono audio output, the sound uses Pulses. **Tone volume** changes the guidance sound without changing speech volume.
 
 **Require level phone** is off by default. Turning it on limits feedback to when you hold the phone roughly level. Raising it upright pauses feedback; lowering it resumes when the sensors are ready. With this option off, Straightpoint works with the phone upright or level.
 
@@ -384,6 +396,10 @@ Select the **Transit** tab to load nearby stops. Stop rows show the name, servic
 The nearby stop list, including its distances and directions, stays in place while you walk. **Refresh nearby stops**, pull-to-refresh, or returning to **Transit** from another bottom tab searches from your latest position. Returning from a stop's details keeps the nearby list.
 
 Select a stop to open its departures. **Refresh departures** or pull-to-refresh updates the stop details you're reading. Stop rows and detail headings also offer **Open in maps**, **Walking directions**, and **Watch with Straightpoint**. These use the selected stop's coordinate, not a search for another stop with the same name.
+
+### Filter the nearby stop list
+
+On **Transit**, type part of a stop or intersection name, or a route number such as Bx9, in **Filter loaded nearby stops**. The list narrows as you type. It searches only the stops already loaded nearby. Select **Clear stop search** to show them all again. To filter a single stop's departures instead, first open that stop.
 
 ### Filter departures
 
@@ -431,6 +447,8 @@ The watch needs usable GPS fixes and movement to establish where you are along t
 
 Get-off reminders tell you when you're three stops away, when your stop is next, and when you're approaching it. Ordinary stop announcements and the three-stop reminder use the ordinary chime; the imminent get-off reminder has a distinct urgent cue. The app doesn't replay passed stops or missed reminder stages after a late start or GPS gap. Arrival predictions don't move the tracker forward; your position does.
 
+When **Speech** is enabled, select **Mute stop announcements** in **Current ride** to silence the ride's speech, or **Unmute stop announcements** to hear it again. The ride keeps tracking, and its sounds and vibrations use the options you chose at setup.
+
 After you start a ride and allow permission, it can continue while your phone is locked or you're using another app.
 
 ### End or resume a ride
@@ -475,7 +493,7 @@ Leaving Location or switching away from the app pauses Auto. When you return, it
 
 **Start over**, announced as **Return to virtual starting place** by VoiceOver, brings you back to the original virtual starting point.
 
-You can choose **Watch with Straightpoint** while exploring, then turn on **Virtual Straightpoint** on Location. It points from your simulated position using the phone's facing direction. This temporary target doesn't replace your saved live target.
+You can choose **Watch with Straightpoint** while exploring, then turn on the **Straightpoint** switch on **Location**. In virtual mode it points from your simulated position using the phone's facing direction. This temporary target doesn't replace your saved live target.
 
 Select **Exit**, announced as **Exit virtual mode** by VoiceOver, to return to your real location. Previously active live features can be restored, so check their switches. A live ride suspended by virtual exploration stays paused until you explicitly Resume it. Exit virtual mode before requesting walking directions.
 
@@ -493,6 +511,8 @@ A virtual bus ride follows a selected trip's path and stops. Unlike Auto street 
 6. Select **Exit virtual mode** when you're finished.
 
 Playback starts at the stop where you looked up the departure. Next stop moves along the path to the next stop, then pauses. Stop announcements and get-off reminders use the same feedback as live rides.
+
+If you enabled **Speech**, use **Mute stop announcements** or **Unmute stop announcements** in the virtual ride controls. This choice applies to the current virtual ride.
 
 Locking the phone or leaving the app pauses playback. Select Play after returning. If you had a live ride running, entering virtual mode suspends it; it stays paused after exit until you Resume it.
 
@@ -567,7 +587,7 @@ The conversation has a limited lifetime and number of follow-ups. If it expires,
 
 <h2 id="settings">Voices, units, and other settings</h2>
 
-Select the **Settings** tab, then choose **General**, **Location speech**, **Ride announcements**, **Straightpoint**, **Favorites**, or **Diagnostics**. Favorites contains [Import Nearby Explorer favorites](#import-favorites). Changes are saved on your phone.
+Select the **Settings** tab, then choose **General**, **Location speech**, **Ride announcements**, **Straightpoint**, **Favorites**, or **Diagnostics**. **About** shows the installed version and build and offers **Website**, **User manual**, and **Send feedback**. Changes are saved on your phone.
 
 ### Distance units and maps
 
@@ -585,7 +605,7 @@ In **General → Virtual navigation**, **Virtual sound effects** controls walkin
 
 **Reload voices** updates the list of installed voices. **Reset speech settings** restores defaults. If your selected voice becomes unavailable, the app explains the fallback without discarding your saved choice.
 
-**Keep hearing device audio connected** plays digital silence between announcements to help prevent a hearing device from cutting off the start of speech. It's off by default. It works while the app is open or background location announcements are active, with app speech unmuted. Turning it off stops the digital silence.
+**Keep hearing device audio connected** plays digital silence between announcements to help prevent a hearing device from cutting off the start of speech. It's off by default. It works while the app is open or background location announcements are active. Muting location announcements leaves this setting in effect.
 
 ### Ride voice
 
@@ -595,7 +615,7 @@ Ride announcements have their own voice, initially **System default**. Choose **
 
 ### Straightpoint settings
 
-The Straightpoint page has **Guidance tones**, **Tone volume**, **Haptics**, **Announcements**, and **Require level phone**. See [Straightpoint](#straightpoint) for how these affect feedback.
+The Straightpoint settings page has **Guidance sound style**, **Tone volume**, and **Require level phone**. Change speech, guidance tones, or vibration on the **Straightpoint** row in **Location**. See [Choose the feedback](#choose-the-feedback) for the controls.
 
 <h2 id="internet">What needs an Internet connection?</h2>
 
@@ -642,9 +662,9 @@ Those fields need movement, not a compass turn. As you travel, give the app time
 
 ### You can't hear announcements
 
-Check that the individual announcement switches you want on **Location** are on. Select **Unmute speech** if muted, check iPhone volume and the audio device receiving sound, and try **Settings → Location speech → Preview voice**. For locked-screen location announcements, check **Announce while app is in the background** on that settings page and **Always** location permission.
+Check that the announcement switches you want on **Location** are on. Select **Unmute location announcements** if muted, check iPhone volume and the audio device receiving sound, and try **Settings → Location speech → Preview voice**. For locked-screen location announcements, check **Announce while app is in the background** on that settings page and **Always** location permission.
 
-For Straightpoint, read any startup message beside its switch, then check its selected place, alignment, feedback settings, Tone volume, and Require level phone option. If it won't start, include the exact message in your feedback and [diagnostic log report](#diagnostics). For a ride, check Speech and Sound separately. VoiceOver and app speech have different volume controls.
+For Straightpoint, read any startup message beside its switch, then check its selected place, feedback actions, **Tone volume**, and **Require level phone**. If it won't start, include the exact message in your [feedback](#diagnostics). For a ride, check **Speech** and **Sound** separately, and select **Unmute stop announcements** if offered.
 
 ### A search has no results
 
@@ -652,7 +672,7 @@ Check Nearby or Anywhere, then submit the search with the keyboard's **Search** 
 
 ### A saved route is finding your position
 
-When starting with **Follow route** or **Follow in reverse**, wait for a current position; the app can join automatically partway along an unambiguous recorded path. If it says **Move onto the recorded path to begin following**, move onto the path. If it says your position is ambiguous, end following, open **Waypoints and guidance**, and choose the known occurrence where you're standing. During following, continue along the current recorded section and listen for **Route guidance resumed**. At a gap, use **Choose next recorded section** after reaching that section's start. See [Following a saved route](#routes) for the controls.
+Move onto the recorded path and give the app time to match your position. It can join or rejoin along the recording, including in another section. If you are at a repeated or overlapping part of the route and guidance doesn't resume, end following, open **Waypoints and guidance**, and choose the known occurrence where you're standing. See [Follow a saved route](#routes) for the controls.
 
 ### Recording or following paused when you left the app
 
@@ -676,6 +696,6 @@ Read its readiness explanation. It needs the supported iOS version, eligible har
 
 ### Your controls differ from the guide
 
-Check your installed build in TestFlight and whether a newer invited build is available. This guide covers iPhone beta **0.1.0 (33)**. If a feature asks for an updated client, install the newer invited build in TestFlight.
+Check your installed build in **Settings → About** or in TestFlight. This guide covers iPhone beta **0.1.0 (35)**, now in internal testing and not yet available to external testers. Check TestFlight for updates available to your tester group.
 
 [Return to contents](#contents)
